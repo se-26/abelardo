@@ -1,0 +1,200 @@
+/*
+  Hoja de estilos principal del proyecto FlappyFacho.
+  Define la estructura responsive, la fuente Pixel y las capas
+  para el canvas, la pantalla de inicio y la pantalla de fin.
+*/
+
+:root {
+  --bg: #0f172a;
+  --panel: rgba(15, 23, 42, 0.92);
+  --accent: #38bdf8;
+  --accent-2: #f472b6;
+  --text: #eff6ff;
+  --shadow: rgba(15, 23, 42, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', cursive;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, #1e293b 0%, #020617 40%, #020617 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(253, 224, 71, 0.16) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 30%, rgba(56, 189, 248, 0.18) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 65%, rgba(244, 114, 182, 0.16) 0 2px, transparent 3px);
+  background-size: 180px 180px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+main {
+  width: min(100vw, 460px);
+  padding: 12px;
+}
+
+.game-shell {
+  position: relative;
+  border: 3px solid rgba(56, 189, 248, 0.55);
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(17, 24, 39, 0.98)),
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 28%);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55), 0 0 0 1px rgba(248, 250, 252, 0.06) inset;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px 6px;
+  background: rgba(15, 23, 42, 0.88);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.badge {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #bfdbfe;
+}
+
+.score-box {
+  display: flex;
+  gap: 8px;
+}
+
+.score-chip {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-align: center;
+  min-width: 70px;
+}
+
+.score-chip span {
+  display: block;
+  font-size: 0.45rem;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.score-chip strong {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, #0f172a, #111827 45%, #1f2937 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.86));
+  transition: opacity 180ms ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel {
+  width: min(100%, 340px);
+  border-radius: 18px;
+  padding: 18px;
+  border: 2px solid rgba(251, 191, 36, 0.28);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98)),
+    linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(244, 114, 182, 0.08));
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.45), 0 0 18px rgba(56, 189, 248, 0.08);
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.panel h1 {
+  margin: 0 0 10px;
+  line-height: 1.25;
+  font-size: 1rem;
+  color: #fef08a;
+  text-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+}
+
+.panel p {
+  margin: 8px 0;
+  font-size: 0.55rem;
+  line-height: 1.5;
+  color: #e5eefb;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  color: #082f49;
+  background: linear-gradient(135deg, #fde047 0%, #f9a8d4 55%, #38bdf8 100%);
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(250, 204, 21, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 14px 22px rgba(251, 146, 60, 0.30), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(251, 146, 60, 0.28);
+}
+
+.small-note {
+  color: #cbd5e1;
+  font-size: 0.45rem;
+  margin-top: 8px;
+}
+
+@media (min-width: 700px) {
+  main {
+    width: min(100vw, 520px);
+    padding: 18px;
+  }
+
+  .game-shell {
+    border-radius: 28px;
+  }
+
+  .panel h1 {
+    font-size: 1.15rem;
+  }
+}
